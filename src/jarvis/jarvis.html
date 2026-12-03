@@ -37,8 +37,12 @@ body{
   color:var(--ink); min-height:100vh; overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
+body::before{content:"";position:fixed;inset:-12%;pointer-events:none;z-index:0;
+  background:radial-gradient(520px 320px at 82% 8%,rgba(255,138,92,.08),transparent 65%),radial-gradient(480px 300px at 8% 88%,rgba(255,138,92,.05),transparent 60%);
+  animation:driftGlow 26s ease-in-out infinite alternate}
+@keyframes driftGlow{from{transform:translate3d(0,0,0)}to{transform:translate3d(-2.5%,2%,0)}}
 h1,h2,h3,.num,.big{font-family:"Plus Jakarta Sans","Manrope",sans-serif}
-.wrap{max-width:1340px;margin:0 auto;padding:20px 22px 36px}
+.wrap{max-width:1340px;margin:0 auto;padding:20px 22px 36px;position:relative;z-index:1}
 button{font:inherit}
 svg{display:block}
 .ic{display:inline-flex;flex:none}
@@ -48,9 +52,11 @@ svg{display:block}
 .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);
   transition:transform .3s var(--ease),border-color .3s ease,box-shadow .3s ease}
 .card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 14px 34px rgba(0,0,0,.42)}
+.card:active{transform:scale(.97)}
+.kcard:active{transform:scale(.98)}
 
 /* ---------- reveal motion ---------- */
-.rv{opacity:0;transform:translateY(22px)}
+.rv{opacity:0;transform:translateY(22px) scale(.96)}
 .rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s var(--ease)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -87,20 +93,26 @@ svg{display:block}
 
 /* ---------- KPI row ---------- */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
-.kpi{padding:16px 18px 14px;position:relative;overflow:hidden}
-.kpi::after{content:"";position:absolute;right:-26px;top:-26px;width:96px;height:96px;border-radius:50%;background:var(--acc-soft);opacity:.55;pointer-events:none}
-.kpiTop{display:flex;align-items:center;gap:10px}
-.kpiIc{width:38px;height:38px;border-radius:12px;background:var(--acc-soft);color:var(--acc);display:flex;align-items:center;justify-content:center}
-.kpiIc .ic{width:20px;height:20px}
-.kpi.warn .kpiIc{background:var(--amber-soft);color:var(--amber)}
-.kpi.green .kpiIc{background:var(--green-soft);color:var(--green)}
-.kpi.sky .kpiIc{background:var(--sky-soft);color:var(--sky)}
-.kpi .kl{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.kpi .kv{font-family:"Plus Jakarta Sans";font-size:36px;font-weight:800;line-height:1.05;margin-top:8px}
-.kpi .ks{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:2px;display:flex;align-items:center;gap:6px}
-.kpi .ks .ic{width:14px;height:14px;color:var(--acc)}
-.kpi .kbar{height:5px;border-radius:5px;background:rgba(255,255,255,.07);margin-top:11px;overflow:hidden;position:relative;z-index:1}
-.kpi .kbar i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--acc-deep),var(--acc),var(--acc-hi));transition:width 1.4s var(--ease)}
+.kpi{padding:16px 12px 14px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;aspect-ratio:3/2;gap:1px}
+.kpi::after{content:"";position:absolute;right:-26px;top:-26px;width:96px;height:96px;border-radius:50%;background:var(--acc-soft);opacity:.55;pointer-events:none;animation:orbPulse 4.2s ease-in-out infinite}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.4);opacity:.9}}
+.kpiRing{position:relative;width:56px;height:56px;flex:none;transition:transform .35s var(--ease)}
+.kpiRing svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.kpiRing .rt{stroke:rgba(255,255,255,.08);fill:rgba(255,255,255,.03)}
+.kpiRing .rvv{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1.5s var(--ease)}
+.kpi.warn .kpiRing .rvv{stroke:var(--amber)}
+.kpi.green .kpiRing .rvv{stroke:var(--green)}
+.kpi.sky .kpiRing .rvv{stroke:var(--sky)}
+.kpiRing .icw{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--acc-hi)}
+.kpiRing .icw .ic{width:25px;height:25px}
+.kpi.warn .kpiRing .icw{color:var(--amber)}
+.kpi.green .kpiRing .icw{color:var(--green)}
+.kpi.sky .kpiRing .icw{color:var(--sky)}
+.kpi:hover .kpiRing{transform:scale(1.1) rotate(-4deg)}
+.kpi .kl{font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.kpi .kv{font-family:"Plus Jakarta Sans";font-size:35px;font-weight:800;line-height:1.02}
+.kpi .kbar{height:4px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:11px;overflow:hidden;width:74%}
+.kpi .kbar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--acc-deep),var(--acc),var(--acc-hi));transition:width 1.4s var(--ease)}
 .kpi.warn .kbar i{background:linear-gradient(90deg,#b45309,var(--amber))}
 .kpi.green .kbar i{background:linear-gradient(90deg,#15803d,var(--green))}
 .kpi.sky .kbar i{background:linear-gradient(90deg,#0369a1,var(--sky))}
@@ -235,7 +247,7 @@ svg{display:block}
 
 /* ---------- directory ---------- */
 .dir{display:flex;flex-direction:column;gap:11px}
-.drow{padding:15px 18px;display:flex;align-items:center;gap:15px;min-width:0}
+.drow{padding:15px 18px;display:grid;grid-template-columns:50px minmax(0,1fr) auto auto;align-items:center;gap:15px;min-width:0}
 .ava{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;position:relative;color:#fff}
 .ava .ic{width:24px;height:24px}
 .ava .liveRing{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;background:var(--green);border:3px solid var(--bg);animation:pulseDot 1.7s ease-out infinite}
@@ -244,7 +256,8 @@ svg{display:block}
 .ava.a3{background:linear-gradient(135deg,#a78bfa,#6d28d9)}
 .ava.a4{background:linear-gradient(135deg,#38bdf8,#0369a1)}
 .dMain{flex:1;min-width:0}
-.dName{font-family:"Plus Jakarta Sans";font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dName{font-family:"Plus Jakarta Sans";font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px;min-width:0}
+.dName .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dName .hic{color:var(--dim);width:15px;height:15px}
 .dName .hic .ic{width:15px;height:15px}
 .dDet{color:var(--muted);font-size:13.5px;font-weight:500;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -274,10 +287,12 @@ footer .fl .ic{width:15px;height:15px;color:var(--acc)}
 .ic svg path,.ic svg circle,.ic svg rect,.ic svg line,.ic svg polyline,.ic svg polygon{
   stroke-dasharray:130;stroke-dashoffset:130;animation:drawIn 1.15s var(--ease) forwards}
 @keyframes drawIn{to{stroke-dashoffset:0}}
-.kpiIc .ic,.pIc .ic,.sic .ic{animation:floaty 3.4s ease-in-out infinite}
+.kpiRing .icw .ic,.pIc .ic,.sic .ic{animation:floaty 3.4s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
-.card:hover .kpiIc .ic,.card:hover .pIc .ic,.kcard:hover .icw .ic,.drow:hover .ava .ic,.wchip:hover .wic .ic,.colHead .cic2 .ic{animation:wiggle .5s ease}
+.card:hover .kpiRing .icw .ic,.card:hover .pIc .ic,.kcard:hover .icw .ic,.drow:hover .ava .ic,.wchip:hover .wic .ic,.colHead .cic2 .ic{animation:wiggle .5s ease}
 @keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) scale(1.08)}75%{transform:rotate(9deg) scale(1.08)}}
+.kcard.pop{animation:cardPop .45s var(--ease)}
+@keyframes cardPop{0%{opacity:0;transform:translateY(14px) scale(.96)}100%{opacity:1;transform:none}}
 .ava .ic{animation:floaty 3.8s ease-in-out infinite}
 .livePill .ic{animation:floaty 2.6s ease-in-out infinite}
 
@@ -482,30 +497,43 @@ footer .fl .ic{width:15px;height:15px;color:var(--acc)}
 
 @media (max-width:1080px){
   .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi{aspect-ratio:4/3}
   .weather{grid-template-columns:repeat(2,1fr)}
   .duo{grid-template-columns:minmax(0,1fr)}
   .board{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
   .wrap{padding:14px 13px 28px}
-  .kpis{grid-template-columns:repeat(2,1fr)}
-  .weather{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .kpi{aspect-ratio:1/1}
+  .weather{grid-template-columns:repeat(2,minmax(0,1fr))}
   .brow{grid-template-columns:22px 92px 1fr 40px}
-  .drow{flex-wrap:wrap}
-  .dStat{text-align:left}
+  .drow{grid-template-columns:50px minmax(0,1fr) auto;grid-template-areas:"ava main stat" "ava pill pill";row-gap:9px;gap:12px}
+  .drow .ava{grid-area:ava}
+  .drow .dMain{grid-area:main}
+  .drow .dStat{grid-area:stat;text-align:right}
+  .drow .statusPill{grid-area:pill;justify-self:start}
+  .drow .pill{font-size:10.5px;padding:3px 9px}
   .secHead h2{font-size:19px}
   .searchBox{margin-left:0;width:100%}
   .filterBar{gap:7px}
   footer{flex-direction:column;gap:5px}
 }
 @media (max-width:400px){
-  .kpis{grid-template-columns:minmax(0,1fr)}
-  .kpi .kv{font-size:31px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:12px 8px 11px}
+  .kpi .kv{font-size:27px}
+  .kpiRing{width:46px;height:46px}
+  .kpiRing .icw .ic{width:22px;height:22px}
+  .kpi .kl{font-size:10px;margin-top:8px}
   .top{gap:11px}
   .avatar{width:44px;height:44px;border-radius:13px;font-size:18px}
   .panel{padding:16px 15px 14px}
   .donutWrap{justify-content:center}
   .clockBox .ct{font-size:17px}
+  .drow{padding:13px 14px;gap:11px}
+  .ava{width:44px;height:44px}
+  .ava .ic{width:21px;height:21px}
 }
 
 /* ---------- JARVIS brand ---------- */
@@ -520,11 +548,12 @@ footer .fl .ic{width:15px;height:15px;color:var(--acc)}
 </style>
 </head>
 <body>
+<!-- JARVIS-REBUILD-20261203-2135 -->
 <div class="wrap" id="app"></div>
 
 <script type="application/json" id="dash-data">
 {
-  "updatedAt": "Thu 3 Dec 2026, 20:00 PKT",
+  "updatedAt": "Thu 3 Dec 2026, 21:35 PKT",
   "dateLine": "Thursday, 3 December 2026",
   "profile": { "firstName": "Zyam", "timezone": "Asia/Karachi" },
   "calendarConnected": false,
@@ -537,25 +566,25 @@ footer .fl .ic{width:15px;height:15px;color:var(--acc)}
   ],
   "items": [
     {
-      "icon": "clapper", "needsYou": true, "badge": "build", "status": "Building now",
-      "title": "ZYAM POS ad — building now",
-      "detail": "Phoenix-style motion-graphics ad, ~50–60s, ZYAM POS, Rs 1,500, WhatsApp +92 320 0025667. Stages: style study → build → verify → deliver.",
-      "metric": { "value": "60s", "label": "ad length" },
-      "stages": [ { "label": "Style study", "state": "done" }, { "label": "Build", "state": "current" }, { "label": "Verify", "state": "pending" }, { "label": "Deliver", "state": "pending" } ]
+      "icon": "clapper", "needsYou": true, "badge": "need", "status": "Awaiting verdict",
+      "title": "ZYAM POS ad v1 — delivered",
+      "detail": "56.8s Phoenix-style ad delivered 20:17 PKT — awaiting your verdict. V1 stays untouched.",
+      "metric": { "value": "56s", "label": "ad length" },
+      "stages": [ { "label": "Style study", "state": "done" }, { "label": "Build", "state": "done" }, { "label": "Verify", "state": "done" }, { "label": "Delivered", "state": "done" } ]
     },
     {
-      "icon": "split", "needsYou": true, "badge": "build", "status": "Building now",
-      "title": "Demo vs Trial fix — building now",
-      "detail": "Demo = one click straight into the fixed demo; Trial = form that creates the visitor's OWN demo account with their chosen name.",
+      "icon": "split", "needsYou": true, "badge": "need", "status": "Awaiting your check",
+      "title": "Demo vs Trial fix — verified",
+      "detail": "Demo = one click straight into the fixed demo; Trial = form that creates the visitor's OWN demo account with their chosen name. Verified 11/11 + 14/14.",
       "metric": { "value": "2", "label": "flows split" },
-      "stages": [ { "label": "Issue found", "state": "done" }, { "label": "Build", "state": "current" }, { "label": "Verify", "state": "pending" }, { "label": "Deploy", "state": "pending" } ]
+      "stages": [ { "label": "Issue found", "state": "done" }, { "label": "Build", "state": "done" }, { "label": "Verify", "state": "done" }, { "label": "Deploy", "state": "pending" } ]
     },
     {
-      "icon": "captions", "needsYou": true, "badge": "need", "status": "Needs your code",
-      "title": "Life in China captions — send the consent code",
-      "detail": "10 of 12 videos uploaded; captions need the youtube.force-ssl consent code from you. Retry for the 2 failed Shorts fires tonight at midnight.",
-      "metric": { "value": "10/12", "label": "uploaded" },
-      "stages": [ { "label": "Upload", "state": "done" }, { "label": "Consent code", "state": "blocked" }, { "label": "Attach captions", "state": "pending" }, { "label": "Publish", "state": "pending" } ]
+      "icon": "captions", "needsYou": false, "badge": "track", "status": "Done",
+      "title": "Life in China captions — DONE",
+      "detail": "All 10 caption tracks attached + verified 20:32 PKT. v04-01 goes public 00:30 PKT with captions. 2 Shorts retry at midnight.",
+      "metric": { "value": "10/10", "label": "captioned" },
+      "stages": [ { "label": "Upload", "state": "done" }, { "label": "Consent code", "state": "done" }, { "label": "Attach captions", "state": "done" }, { "label": "Publish", "state": "current" } ]
     },
     {
       "icon": "rocket", "needsYou": true, "badge": "need", "status": "Awaiting approval",
@@ -574,7 +603,7 @@ footer .fl .ic{width:15px;height:15px;color:var(--acc)}
     {
       "icon": "play", "needsYou": false, "badge": "track", "status": "Tracking",
       "title": "YouTube — 67 views, 0 subs",
-      "detail": "Life in China 10/12 uploaded, 7 Shorts going public 3–6 Dec. GTA: 17 clips public. Story 3 and Tiger and Rose Part 3 ready, not uploaded.",
+      "detail": "Life in China 10/12 uploaded, captions done. 7 Shorts going public 3–6 Dec. GTA: 17 clips public. Story 3 and Tiger and Rose Part 3 ready, not uploaded.",
       "metric": { "value": "67", "label": "views" },
       "stages": [ { "label": "GTA 17 public", "state": "done" }, { "label": "Uploads 10/12", "state": "current" }, { "label": "Shorts 3–6 Dec", "state": "pending" }, { "label": "Story uploads", "state": "pending" } ]
     },
@@ -602,9 +631,23 @@ footer .fl .ic{width:15px;height:15px;color:var(--acc)}
     {
       "icon": "core", "needsYou": false, "badge": "build", "status": "In progress",
       "title": "JARVIS dashboard rebuild — in progress",
-      "detail": "This rebuild: graphs, icons, vectors, motions and animations instead of text.",
+      "detail": "Rebuild v2: square tiles, more motion, mobile fixes, fresh data.",
       "metric": { "value": "HUD", "label": "this page" },
       "stages": [ { "label": "Design", "state": "done" }, { "label": "Build", "state": "current" }, { "label": "Verify", "state": "pending" }, { "label": "Go live", "state": "pending" } ]
+    },
+    {
+      "icon": "film", "needsYou": false, "badge": "build", "status": "Building now",
+      "title": "ZYAM POS ad v2 — building now",
+      "detail": "Verisoftic-style dark teal ad: less text, more motion, SFX and B-rolls. P O S spoken letter by letter, website logo. V1 untouched.",
+      "metric": { "value": "v2", "label": "new ad" },
+      "stages": [ { "label": "Reference", "state": "done" }, { "label": "Style study", "state": "current" }, { "label": "Build", "state": "pending" }, { "label": "Verify", "state": "pending" } ]
+    },
+    {
+      "icon": "core", "needsYou": true, "badge": "need", "status": "Awaiting your pick",
+      "title": "New Z logo — pick one",
+      "detail": "6 animated concepts ready (Ascent, Pulse, Check, Split, Orbit, Receipt). Preview live — nothing replaced yet.",
+      "metric": { "value": "6", "label": "concepts" },
+      "stages": [ { "label": "Concepts", "state": "done" }, { "label": "Your pick", "state": "current" }, { "label": "Replace", "state": "pending" }, { "label": "Verify", "state": "pending" } ]
     }
   ]
 }
@@ -732,20 +775,22 @@ app.appendChild(top); watch(top);
 /* ============ KPI row ============ */
 var needCount=items.filter(function(i){return i.needsYou&&i.badge!=='stop'&&i.badge!=='pause';}).length;
 var KPIS=[
-  {v:needCount,l:'Need you',s:'waiting on your call',i:P.bell,cls:'warn',frac:needCount/Math.max(items.length,1),si:P.alert},
-  {v:items.length,l:'Tasks tracked',s:'across all projects',i:P.grid,cls:'',frac:1,si:P.layers},
-  {v:67,l:'YouTube views',s:'0 subscribers so far',i:P.play,cls:'sky',frac:67/100,si:P.eye},
-  {v:93,l:'Fiverr impressions',s:'4 gigs live · 0 orders',i:P.store,cls:'green',frac:93/150,si:P.inbox}
+  {v:needCount,l:'Need you',i:P.bell,cls:'warn',frac:needCount/Math.max(items.length,1)},
+  {v:items.length,l:'Tasks tracked',i:P.grid,cls:'',frac:1},
+  {v:67,l:'YouTube views',i:P.play,cls:'sky',frac:67/100},
+  {v:93,l:'Fiverr impressions',i:P.store,cls:'green',frac:93/150}
 ];
 var kRow=el('div','kpis');
 KPIS.forEach(function(k,idx){
-  var t=el('div','card kpi rv '+k.cls); t.style.transitionDelay=(idx*0.07)+'s';
-  var kt=el('div','kpiTop');
-  var ki=el('span','kpiIc'); ki.appendChild(iconEl(k.i)); kt.appendChild(ki);
-  kt.appendChild(el('span','kl',k.l)); t.appendChild(kt);
+  var t=el('div','card kpi rv '+k.cls); t.style.transitionDelay=(idx*0.08)+'s';
+  var ring=el('div','kpiRing');
+  var RC2=2*Math.PI*24;
+  ring.innerHTML='<svg class="ring" viewBox="0 0 56 56"><circle class="rt" cx="28" cy="28" r="24" stroke-width="3.4"/><circle class="rvv" cx="28" cy="28" r="24" fill="none" stroke-width="3.4" stroke-dasharray="'+RC2+'" stroke-dashoffset="'+RC2+'" data-off="'+(RC2*(1-Math.min(k.frac,1)))+'"/></svg>';
+  var icw=el('span','icw'); icw.appendChild(iconEl(k.i)); ring.appendChild(icw);
+  t.appendChild(ring);
   var val=el('div','kv','0'); val.dataset.target=k.v; t.appendChild(val);
-  var ks=el('div','ks'); ks.appendChild(iconEl(k.si)); ks.appendChild(el('span',null,k.s)); t.appendChild(ks);
-  var bar=el('div','kbar'); var fill=el('i'); fill.dataset.w=Math.round(k.frac*100); bar.appendChild(fill); t.appendChild(bar);
+  t.appendChild(el('span','kl',k.l));
+  var bar=el('div','kbar'); var fill=el('i'); fill.dataset.w=Math.round(Math.min(k.frac,1)*100); bar.appendChild(fill); t.appendChild(bar);
   kRow.appendChild(t); watch(t);
 });
 app.appendChild(kRow);
@@ -806,7 +851,7 @@ var up=el('div','card panel rv');
 var uh=el('div','pHead');
 var uic=el('span','pIc'); uic.appendChild(iconEl(P.donut)); uh.appendChild(uic);
 var utw=el('div'); utw.appendChild(el('h3',null,'Uploads')); utw.appendChild(el('div','ps','Life in China video batch')); uh.appendChild(utw);
-var urt=el('div','pRight'); urt.appendChild(el('div','pv','AQI 299')); urt.appendChild(el('div','pl','very unhealthy')); uh.appendChild(urt);
+var urt=el('div','pRight'); urt.appendChild(el('div','pv','10/12')); urt.appendChild(el('div','pl','uploaded')); uh.appendChild(urt);
 up.appendChild(uh);
 var dw=el('div','donutWrap');
 var dbox=el('div','donutBox');
@@ -916,7 +961,7 @@ app.appendChild(board);
 secHead(P.play,'Channels','Your four YouTube channels and where each one stands',4);
 var dir=el('div','dir');
 var CHANNELS=[
-  {icon:P.globe,cls:'a1',live:true,name:'Life in China',handle:'Chinese vlog dubs',det:'10 of 12 videos uploaded · captions waiting on your consent code',val:'10/12',lab:'uploaded',pill:'need',status:'Needs your code'},
+  {icon:P.globe,cls:'a1',live:true,name:'Life in China',handle:'Chinese vlog dubs',det:'10 of 12 uploaded · captions DONE — all 10 tracks attached',val:'10/12',lab:'uploaded',pill:'track',status:'Captions done'},
   {icon:P.game,cls:'a2',live:true,name:'MM GTA Clips',handle:'GTA 6 clipping',det:'17 clips public · clips 34–35 held below the quality bar',val:'17',lab:'clips public',pill:'track',status:'Live'},
   {icon:P.ghost,cls:'a3',live:false,name:'Horror stories',handle:'Midnight Ritual',det:'Story 3 final and ready · not uploaded yet',val:'1',lab:'story ready',pill:'build',status:'Ready to upload'},
   {icon:P.book,cls:'a4',live:false,name:'Anime stories',handle:'Explaining videos',det:'Tiger and Rose Part 3 ready · not uploaded yet',val:'1',lab:'part ready',pill:'build',status:'Ready to upload'}
@@ -925,7 +970,7 @@ CHANNELS.forEach(function(ch2,idx){
   var row=el('div','card drow rv'); row.style.transitionDelay=(idx*0.06)+'s';
   var av=el('div','ava '+ch2.cls); av.appendChild(iconEl(ch2.icon)); if(ch2.live)av.appendChild(el('span','liveRing')); row.appendChild(av);
   var dm=el('div','dMain');
-  var dn=el('div','dName'); dn.appendChild(el('span',null,ch2.name));
+  var dn=el('div','dName'); dn.appendChild(el('span','nm',ch2.name));
   var hi=el('span','hic'); hi.appendChild(iconEl(P.play)); dn.appendChild(hi);
   dm.appendChild(dn);
   dm.appendChild(el('div','dDet',ch2.handle+' — '+ch2.det));
@@ -987,6 +1032,10 @@ function applyFilter(){
       if(ok)visible++;
     });
     if(col._emptyEl)col._emptyEl.classList.toggle('show',visible===0);
+  });
+  document.querySelectorAll('.kcard:not(.hiddenCard)').forEach(function(c,i){
+    c.classList.remove('pop'); void c.offsetWidth;
+    c.style.animationDelay=(Math.min(i,8)*0.045)+'s'; c.classList.add('pop');
   });
 }
 
@@ -1451,9 +1500,20 @@ function countUp(elm,target,dur){
   function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); var e=1-Math.pow(1-p,3); elm.textContent=String(Math.round(target*e)); if(p<1)requestAnimationFrame(step); }
   requestAnimationFrame(step);
 }
+function countUpSuffix(elm,target,suf,dur){
+  var t0=null;
+  function step(ts){ if(!t0)t0=ts; var p=Math.min((ts-t0)/dur,1); var e=1-Math.pow(1-p,3); elm.textContent=String(Math.round(target*e))+suf; if(p<1)requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
 function animateVisuals(){
   document.querySelectorAll('.kpi .kv').forEach(function(v,i){ countUp(v,+v.dataset.target,1100+i*130); });
   document.querySelectorAll('.mini .mv').forEach(function(v,i){ if(!isNaN(+v.dataset.target))countUp(v,+v.dataset.target,1000+i*110); });
+  document.querySelectorAll('.dStat .dv2').forEach(function(v,i){
+    var m=/^(\d+)\/(.+)$/.exec(v.textContent.trim());
+    if(m){ countUpSuffix(v,+m[1],'/' + m[2],900+i*120); }
+    else if(!isNaN(+v.textContent.trim())){ countUp(v,+v.textContent.trim(),900+i*120); }
+  });
+  document.querySelectorAll('.kpiRing .rvv').forEach(function(r){ r.style.strokeDashoffset=r.dataset.off; });
   document.querySelectorAll('.kbar i').forEach(function(f){ f.style.width=f.dataset.w+'%'; });
   document.querySelectorAll('.bfill').forEach(function(f){ f.style.width=f.dataset.w+'%'; });
   var dv=document.getElementById('donutVal'); if(dv)dv.style.strokeDashoffset=String(DC*(1-10/12));
