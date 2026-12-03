@@ -135,6 +135,27 @@ If a step fails, check the two most common causes first: the three Vercel enviro
 
 ---
 
+## JARVIS — personal dashboard at `/jarvis`
+
+**What it is:** Zyam's private command dashboard (name: **JARVIS**, all caps), live at `https://1zyaam.github.io/zyam-web/jarvis/`. It shows every task's live status, all four YouTube channels, POS, job hunt and Fiverr — with a PIN lock, Settings, 30-second auto-refresh and a countdown. It runs on the **same Supabase project as Zyam Web** (`qiawyevztsvmujzvhuvi`).
+
+**How it is built:** the page source is `src/jarvis/jarvis.html` (ported from the Muse dashboard artifact, rebranded JARVIS). At build time `scripts/build-jarvis.mjs` (run automatically as `npm run prebuild`) copies it to `public/jarvis/index.html` with the Supabase URL + anon key injected from `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`. The React route `/jarvis` (`src/pages/Jarvis.jsx`) shows it full-screen. Nothing else in Zyam Web changed.
+
+**One manual step — run migration 006 in Supabase (SQL editor):**
+1. Open the Supabase project → **SQL Editor** → **New query**.
+2. Paste the whole file `supabase/migrations/006_jarvis.sql` and click **Run**.
+3. It creates table `jarvis_status` (one row, id = 1) with the current snapshot seeded, RLS on, public read allowed, no API writes. Until this runs, the JARVIS page keeps working on its embedded snapshot.
+
+**Keeping the data fresh:** after 006 is run, the assistant updates the row whenever task status changes:
+```sql
+update public.jarvis_status
+   set snapshot = '<new json>'::jsonb, updated_at = now()
+ where id = 1;
+```
+The JARVIS page fetches that row on every open and re-checks it on each 30-second refresh; if Supabase is unreachable it falls back to the embedded snapshot, then to the last snapshot cached on the device.
+
+**First open:** Zyam sets his own 4–6 digit PIN on the iOS-style lock screen (stored on his device only — the PIN is never in Supabase or the repo). 5 wrong PINs = 5-minute lockout. Forgot PIN sends a 6-digit code to `mirzaawajid@gmail.com` — the very first code needs ONE "Activate" tap on the confirmation email in that inbox (formsubmit.co), then codes send directly.
+
 ## Troubleshooting
 
 | Problem | Fix |

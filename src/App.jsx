@@ -5,6 +5,7 @@ import Landing from './pages/Landing.jsx'
 import SignupWizard from './pages/SignupWizard.jsx'
 import Auth from './pages/Auth.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import Jarvis from './pages/Jarvis.jsx'
 import Storefront from './pages/Storefront.jsx'
 import Admin from './pages/Admin.jsx'
 
@@ -21,15 +22,17 @@ export default function App() {
 
   const isStorefront = location.pathname.startsWith('/s/')
   const isAdmin = location.pathname === '/admin'
+  const isJarvis = location.pathname === '/jarvis'
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-brand-50 to-[#E9E2FF] dark:from-night-bg1 dark:to-night-bg2 text-ink dark:text-white transition-colors">
-      {!isStorefront && !isAdmin && <TopBar />}
+      {!isStorefront && !isAdmin && !isJarvis && <TopBar />}
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/signup" element={<SignupWizard />} />
         <Route path="/login" element={<Auth />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/jarvis" element={<Jarvis />} />
         <Route path="/s/:slug" element={<Storefront />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="*" element={<Landing />} />
