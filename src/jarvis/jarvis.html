@@ -615,7 +615,7 @@ footer .fl .ic{width:15px;height:15px;color:var(--acc)}
 </style>
 </head>
 <body>
-<!-- JARVIS-APK-20261203-2245 -->
+<!-- JARVIS-LIVE-20261204-0955 -->
 <div id="splash" role="presentation" aria-hidden="true"><div class="spCore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="7.5" stroke-dasharray="4 3"/><circle cx="12" cy="12" r="10.2" stroke-dasharray="2 5"/></svg></div><div class="spName">JARVIS</div><div class="spSub">Personal command dashboard</div></div>
 <script>
 (function(){var q=new URLSearchParams(location.search);var sp=document.getElementById('splash');if(!sp)return;if(q.get('nosplash')==='1'){sp.remove();return;}
@@ -630,16 +630,16 @@ try{chime();}catch(e){}document.addEventListener('pointerdown',function(){chime(
 
 <script type="application/json" id="dash-data">
 {
-  "updatedAt": "Thu 3 Dec 2026, 21:35 PKT",
-  "dateLine": "Thursday, 3 December 2026",
+  "updatedAt": "Fri 4 Dec 2026, 09:55 PKT",
+  "dateLine": "Friday, 4 December 2026",
   "profile": { "firstName": "Zyam", "timezone": "Asia/Karachi" },
   "calendarConnected": false,
   "agenda": [],
   "weather": [
-    { "icon": "mist", "text": "Mist 17°C now, humidity 81%" },
-    { "icon": "drizzle", "text": "Tonight drizzle, low 12°" },
-    { "icon": "aqi", "text": "AQI 299 very unhealthy (PM2.5)", "warn": true },
-    { "icon": "sun", "text": "Sunrise 6:50 AM, sunset 5:04 PM — Fri 4 Dec: 20°/13°, cloudy" }
+    { "icon": "mist", "text": "Fog 12°C now, Faisalabad" },
+    { "icon": "drizzle", "text": "Tonight cloudy, low 13°" },
+    { "icon": "aqi", "text": "AQI 441 hazardous (PM2.5)", "warn": true },
+    { "icon": "sun", "text": "Sunrise 6:50 AM, sunset 5:04 PM — Sat 5 Dec: 20°/13°, cloudy" }
   ],
   "items": [
     {
@@ -659,8 +659,8 @@ try{chime();}catch(e){}document.addEventListener('pointerdown',function(){chime(
     {
       "icon": "captions", "needsYou": false, "badge": "track", "status": "Done",
       "title": "Life in China captions — DONE",
-      "detail": "All 10 caption tracks attached + verified 20:32 PKT. v04-01 goes public 00:30 PKT with captions. 2 Shorts retry at midnight.",
-      "metric": { "value": "10/10", "label": "captioned" },
+      "detail": "All 12 caption tracks attached + verified. All 12 videos uploaded (midnight retry done). v04-01 went public 00:30 PKT.",
+      "metric": { "value": "12/12", "label": "captioned" },
       "stages": [ { "label": "Upload", "state": "done" }, { "label": "Consent code", "state": "done" }, { "label": "Attach captions", "state": "done" }, { "label": "Publish", "state": "current" } ]
     },
     {
@@ -680,9 +680,9 @@ try{chime();}catch(e){}document.addEventListener('pointerdown',function(){chime(
     {
       "icon": "play", "needsYou": false, "badge": "track", "status": "Tracking",
       "title": "YouTube — 67 views, 0 subs",
-      "detail": "Life in China 10/12 uploaded, captions done. 7 Shorts going public 3–6 Dec. GTA: 17 clips public. Story 3 and Tiger and Rose Part 3 ready, not uploaded.",
+      "detail": "Life in China 12/12 uploaded, captions done. v04-01 + Tiger and Rose Part 3 went public 00:30 PKT. GTA: 17 clips public. Link Click Part 1 voiceover done + verified.",
       "metric": { "value": "67", "label": "views" },
-      "stages": [ { "label": "GTA 17 public", "state": "done" }, { "label": "Uploads 10/12", "state": "current" }, { "label": "Shorts 3–6 Dec", "state": "pending" }, { "label": "Story uploads", "state": "pending" } ]
+      "stages": [ { "label": "GTA 17 public", "state": "done" }, { "label": "Uploads 12/12", "state": "done" }, { "label": "Shorts 3–7 Dec", "state": "current" }, { "label": "Link Click VO done", "state": "done" } ]
     },
     {
       "icon": "briefcase", "needsYou": false, "badge": "track", "status": "Tracking",
@@ -929,13 +929,13 @@ var up=el('div','card panel rv');
 var uh=el('div','pHead');
 var uic=el('span','pIc'); uic.appendChild(iconEl(P.donut)); uh.appendChild(uic);
 var utw=el('div'); utw.appendChild(el('h3',null,'Uploads')); utw.appendChild(el('div','ps','Life in China video batch')); uh.appendChild(utw);
-var urt=el('div','pRight'); urt.appendChild(el('div','pv','10/12')); urt.appendChild(el('div','pl','uploaded')); uh.appendChild(urt);
+var urt=el('div','pRight'); urt.appendChild(el('div','pv','12/12')); urt.appendChild(el('div','pl','uploaded')); uh.appendChild(urt);
 up.appendChild(uh);
 var dw=el('div','donutWrap');
 var dbox=el('div','donutBox');
 var DC=2*Math.PI*52;
 dbox.innerHTML='<svg class="donut" width="132" height="132" viewBox="0 0 132 132"><circle class="track" cx="66" cy="66" r="52" fill="none" stroke-width="12"/><circle class="val" id="donutVal" cx="66" cy="66" r="52" fill="none" stroke-width="12" stroke-dasharray="'+DC+'" stroke-dashoffset="'+DC+'"/></svg>';
-var dctr=el('div','donutCtr'); dctr.appendChild(el('div','dv','10/12')); dctr.appendChild(el('div','dl','uploaded')); dbox.appendChild(dctr);
+var dctr=el('div','donutCtr'); dctr.appendChild(el('div','dv','12/12')); dctr.appendChild(el('div','dl','uploaded')); dbox.appendChild(dctr);
 dw.appendChild(dbox);
 var leg=el('div','legend');
 [['',P.check,'<b>10</b>&nbsp;uploaded and live'],['a',P.refresh,'<b>2</b>&nbsp;Shorts retry at midnight'],['g',P.film,'<b>7</b>&nbsp;Shorts public 3–6 Dec']].forEach(function(r){
@@ -1040,7 +1040,7 @@ app.appendChild(board);
 secHead(P.play,'Channels','Your four YouTube channels and where each one stands',4);
 var dir=el('div','dir');
 var CHANNELS=[
-  {icon:P.globe,cls:'a1',live:true,name:'Life in China',handle:'Chinese vlog dubs',det:'10 of 12 uploaded · captions DONE — all 10 tracks attached',val:'10/12',lab:'uploaded',pill:'track',status:'Captions done'},
+  {icon:P.globe,cls:'a1',live:true,name:'Life in China',handle:'Chinese vlog dubs',det:'12 of 12 uploaded · captions DONE — all 12 tracks attached',val:'12/12',lab:'uploaded',pill:'track',status:'Captions done'},
   {icon:P.game,cls:'a2',live:true,name:'MM GTA Clips',handle:'GTA 6 clipping',det:'17 clips public · clips 34–35 held below the quality bar',val:'17',lab:'clips public',pill:'track',status:'Live'},
   {icon:P.ghost,cls:'a3',live:false,name:'Horror stories',handle:'Midnight Ritual',det:'Story 3 final and ready · not uploaded yet',val:'1',lab:'story ready',pill:'build',status:'Ready to upload'},
   {icon:P.book,cls:'a4',live:false,name:'Anime stories',handle:'Explaining videos',det:'Tiger and Rose Part 3 ready · not uploaded yet',val:'1',lab:'part ready',pill:'build',status:'Ready to upload'}
@@ -1165,7 +1165,7 @@ function openTasks(){
   openDetail('Tasks tracked — '+items.length, h);
 }
 function openYoutube(){
-  var rows=[['Life in China',43,'10/12 uploaded'],['MM GTA Clips',21,'17 clips public'],['Plot Verse',3,'—'],['Midnight Ritual',0,'1 story ready']];
+  var rows=[['Life in China',43,'12/12 uploaded'],['MM GTA Clips',21,'17 clips public'],['Plot Verse',3,'—'],['Midnight Ritual',0,'Story 3 public']];
   var h='<div class="dvCard"><h3>YouTube — 67 views · 0 subscribers</h3><p>Views across all four channels.</p>';
   rows.forEach(function(r){ h+='<div class="dvRow"><span>'+r[0]+' <span style="color:var(--muted);font-size:13px">· '+r[2]+'</span></span><span class="dvNum">'+r[1]+' views</span></div>'; });
   h+='<div class="dvDo"><b>What is next:</b> 7 Shorts go public 3–6 Dec · Story 3 and Tiger and Rose Part 3 ready, not uploaded.</div></div>';
@@ -1197,7 +1197,7 @@ var kpiPrev=[
 kpiTiles.forEach(function(t,i){ wirePress(t,kpiPrev[i],kpiOpen[i]); });
 /* panels + agenda */
 wirePress(gp,function(){ return '<p><b>Growth — 602 connections.</b></p><p>485 messaged · 67 applied.</p>'; },function(){ openDetail('Growth report','<div class="dvCard"><h3>LinkedIn funnel</h3><div class="dvRow"><span>Connections</span><span class="dvNum">602</span></div><div class="dvRow"><span>Messaged</span><span class="dvNum">485</span></div><div class="dvRow"><span>Applied</span><span class="dvNum">67</span></div></div>'); });
-wirePress(up,function(){ return '<p><b>Uploads — 10/12.</b></p><p>2 Shorts retry at midnight · 7 Shorts public 3–6 Dec.</p>'; },function(){ openDetail('Uploads','<div class="dvCard"><h3>Life in China video batch — 10/12 uploaded</h3><div class="dvRow"><span>Uploaded</span><span class="dvNum">10</span></div><div class="dvRow"><span>Retry at midnight</span><span class="dvNum">2 Shorts</span></div><div class="dvRow"><span>Shorts public 3–6 Dec</span><span class="dvNum">7</span></div><div class="dvRow"><span>GTA clips public</span><span class="dvNum">17</span></div></div>'); });
+wirePress(up,function(){ return '<p><b>Uploads — 12/12.</b></p><p>All 12 uploaded · captions done · Shorts public 3–7 Dec.</p>'; },function(){ openDetail('Uploads','<div class="dvCard"><h3>Life in China video batch — 12/12 uploaded</h3><div class="dvRow"><span>Uploaded</span><span class="dvNum">12</span></div><div class="dvRow"><span>Captions</span><span class="dvNum">12/12 done</span></div><div class="dvRow"><span>Shorts public 3–7 Dec</span><span class="dvNum">9</span></div><div class="dvRow"><span>GTA clips public</span><span class="dvNum">17</span></div></div>'); });
 wirePress(actWrap,function(){ return '<p><b>Activity — real counts.</b></p><p>602 connections · 485 messaged · 93 Fiverr impressions.</p>'; },function(){ openDetail('Activity','<div class="dvCard"><h3>Activity — real counts</h3><div class="dvRow"><span>Connections</span><span class="dvNum">602</span></div><div class="dvRow"><span>Messaged</span><span class="dvNum">485</span></div><div class="dvRow"><span>Fiverr impressions</span><span class="dvNum">93</span></div><div class="dvRow"><span>Applications</span><span class="dvNum">67</span></div><div class="dvRow"><span>GTA clips</span><span class="dvNum">17</span></div><div class="dvRow"><span>Videos up</span><span class="dvNum">10</span></div></div>'); });
 wirePress(ag,function(){ return '<p><b>Agenda — today.</b></p><p>Calendar offline — no events to show.</p>'; },function(){ openDetail('Agenda','<div class="dvCard"><h3>Today</h3><p>Google Calendar is not connected — no events to show today.</p></div>'); });
 /* kanban cards + channel rows */
@@ -1835,7 +1835,7 @@ function animateVisuals(){
   document.querySelectorAll('.kpiRing .rvv').forEach(function(r){ r.style.strokeDashoffset=r.dataset.off; });
   document.querySelectorAll('.kbar i').forEach(function(f){ f.style.width=f.dataset.w+'%'; });
   document.querySelectorAll('.bfill').forEach(function(f){ f.style.width=f.dataset.w+'%'; });
-  var dv=document.getElementById('donutVal'); if(dv)dv.style.strokeDashoffset=String(DC*(1-10/12));
+  var dv=document.getElementById('donutVal'); if(dv)dv.style.strokeDashoffset=String(DC*(1-12/12));
   document.querySelectorAll('.iconRing .rvv').forEach(function(r){ r.style.strokeDashoffset=r.dataset.off; });
   var lp=document.getElementById('linePath'), ap2=document.getElementById('areaPath');
   if(lp){
